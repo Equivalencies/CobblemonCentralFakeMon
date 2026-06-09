@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FakeMon — Cobblemon Central</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e1117;
+  --bg2: #13181f;
+  --bg3: #1a2030;
+  --card: #161c27;
+  --card-hover: #1e2636;
+  --border: #252d3d;
+  --border2: #2e3a50;
+  --green: #4ade80;
+  --green2: #22c55e;
+  --blue: #60a5fa;
+  --gold: #fbbf24;
+  --red: #f87171;
+  --text: #e2e8f0;
+  --muted: #6b7a96;
+  --muted2: #8897b3;
+  --white: #ffffff;
+  --navbar-h: 64px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ═══════════════ NAVBAR ═══════════════ */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  height: var(--navbar-h);
+  background: rgba(13,16,23,.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 24px; gap: 16px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(34,197,94,.35);
+}
+.nav-logo-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--white); letter-spacing: .03em;
+  line-height: 1;
+}
+.nav-logo-text span { color: var(--green); }
+.nav-sub { font-size: 10px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.nav-spacer { flex: 1; }
+.nav-count {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 20px; padding: 4px 14px;
+  font-size: 12px; font-weight: 700; color: var(--green);
+}
+
+/* ═══════════════ HERO ═══════════════ */
+.hero {
+  background: linear-gradient(180deg, #0b1520 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 56px 24px 48px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(34,197,94,.10), transparent),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(96,165,250,.06), transparent);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25);
+  border-radius: 20px; padding: 4px 14px;
+  font-size: 11px; font-weight: 800; color: var(--green);
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px;
+}
+.hero h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  font-weight: 700; color: var(--white); line-height: 1.1;
+  letter-spacing: .02em; margin-bottom: 12px;
+}
+.hero h1 .hl { color: var(--green); }
+.hero p {
+  color: var(--muted2); font-size: 15px; max-width: 480px; margin: 0 auto;
+}
+
+/* ═══════════════ STICKY FILTER BAR ═══════════════ */
+.filterbar {
+  position: sticky; top: var(--navbar-h); z-index: 100;
+  background: rgba(13,16,23,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+.search-wrap {
+  position: relative; flex: 1; min-width: 200px; max-width: 340px;
+}
+.search-icon {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); font-size: 14px; pointer-events: none;
+}
+.filterbar input {
+  width: 100%; background: var(--bg3); border: 1px solid var(--border2);
+  color: var(--text); border-radius: 8px;
+  padding: 8px 12px 8px 32px; font-size: 13px; font-weight: 600;
+  outline: none; font-family: 'Nunito', sans-serif;
+  transition: border-color .2s;
+}
+.filterbar input::placeholder { color: var(--muted); font-weight: 400; }
+.filterbar input:focus { border-color: var(--green); }
+
+.type-filters { display: flex; gap: 5px; flex-wrap: wrap; }
+.tbtn {
+  background: var(--bg3); border: 1px solid var(--border2);
+  color: var(--muted2); border-radius: 6px;
+  padding: 5px 11px; font-size: 11px; font-weight: 800;
+  cursor: pointer; transition: all .15s;
+  text-transform: uppercase; letter-spacing: .06em;
+  font-family: 'Nunito', sans-serif;
+}
+.tbtn:hover { color: var(--white); border-color: var(--border2); background: var(--bg2); }
+.tbtn.active { color: #fff; border-color: transparent; }
+
+.result-info { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+/* ═══════════════ GRID ═══════════════ */
+.dex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+  padding: 20px;
+  max-width: 1400px; margin: 0 auto;
+}
+
+/* ═══════════════ CARD ═══════════════ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: default;
+  transition: border-color .2s, transform .15s, box-shadow .2s;
+  position: relative;
+}
+.card:hover {
+  border-color: var(--c1, var(--border2));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,.4);
+}
+.card.hidden { display: none; }
+
+.card-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, var(--c1), var(--c2, var(--c1)));
+}
+
+.card-inner { padding: 16px 16px 12px; }
+
+.card-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 10px; margin-bottom: 12px;
+}
+.card-info { flex: 1; min-width: 0; }
+.card-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.4rem; font-weight: 700; color: var(--white); line-height: 1.1;
+}
+.card-origin {
+  font-size: 11px; color: var(--muted); margin-top: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.types { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.tbadge {
+  padding: 2px 10px; border-radius: 4px;
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em;
+  color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+
+.total-badge {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 8px; padding: 6px 12px; text-align: center; flex-shrink: 0;
+}
+.total-badge .tot-label { font-size: 9px; font-weight: 800; text-transform: uppercase; color: var(--muted); letter-spacing: .08em; }
+.total-badge .tot-val { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 1; color: var(--white); }
+
+/* STATS */
+.stats { display: flex; flex-direction: column; gap: 4px; margin-bottom: 4px; }
+.stat-row { display: flex; align-items: center; gap: 6px; }
+.slabel { font-size: 10px; font-weight: 800; color: var(--muted); width: 32px; text-align: right; flex-shrink: 0; text-transform: uppercase; }
+.strack { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+.sbar { height: 100%; border-radius: 3px; }
+.sval { font-size: 11px; font-weight: 800; color: var(--text); width: 28px; text-align: right; flex-shrink: 0; }
+
+/* CARD FOOTER */
+.card-foot {
+  padding: 10px 16px;
+  background: var(--bg3);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.hw-text { font-size: 11px; color: var(--muted); font-weight: 600; }
+.see-btn {
+  background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3);
+  color: var(--green); border-radius: 6px; padding: 5px 12px;
+  font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  cursor: pointer; transition: all .15s; font-family: 'Nunito', sans-serif;
+  white-space: nowrap;
+}
+.see-btn:hover { background: rgba(34,197,94,.22); border-color: var(--green); }
+
+/* EXPAND PANEL */
+.expand-panel {
+  display: none;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 16px;
+}
+.expand-panel.open { display: block; }
+
+.section { margin-bottom: 16px; }
+.section:last-child { margin-bottom: 0; }
+.sec-title {
+  font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--green); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.sec-title::after {
+  content: ''; flex: 1; height: 1px; background: var(--border2);
+}
+
+/* Ability pills */
+.pill-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+.apill {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 5px; padding: 3px 10px; font-size: 11px; font-weight: 700; color: var(--text);
+}
+.apill.hidden-ab { border-color: var(--gold); color: var(--gold); }
+
+/* Exclusive move */
+.excl-card {
+  background: var(--bg3); border: 1px solid var(--border2); border-radius: 8px;
+  padding: 12px; margin-bottom: 8px;
+}
+.excl-name {
+  font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700;
+  color: var(--white); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.excl-name::before { content: '⚔️'; font-size: .9rem; }
+.excl-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.etag {
+  background: var(--bg); border: 1px solid var(--border2);
+  border-radius: 4px; padding: 2px 8px;
+  font-size: 10px; font-weight: 700; color: var(--muted2);
+}
+.etag b { color: var(--text); }
+.no-excl { font-size: 12px; color: var(--muted); font-style: italic; }
+
+/* Move grids */
+.move-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 3px;
+}
+.move-item {
+  background: var(--bg3); border-radius: 4px;
+  padding: 3px 7px; font-size: 11px; font-weight: 600; color: var(--muted2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.move-item .lv { color: var(--green); font-weight: 800; margin-right: 3px; font-size: 10px; }
+.move-item.tm-move { color: var(--text); }
+
+/* ═══════════════ NO RESULTS ═══════════════ */
+.no-res {
+  display: none; text-align: center;
+  padding: 80px 24px; color: var(--muted);
+  grid-column: 1/-1;
+}
+.no-res.show { display: block; }
+.no-res .emoji { font-size: 3rem; margin-bottom: 12px; }
+.no-res p { font-size: 15px; font-weight: 700; }
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 24px;
+  text-align: center;
+}
+footer .footer-logo {
+  font-family: 'Rajdhani', sans-serif; font-size: 1.6rem; font-weight: 700;
+  color: var(--white); letter-spacing: .04em; margin-bottom: 6px;
+}
+footer .footer-logo span { color: var(--green); }
+footer .credits-label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 12px; }
+.credits-grid {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 20px;
+}
+.ctag {
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: 20px; padding: 4px 14px; font-size: 12px; font-weight: 700; color: var(--text);
+}
+.footer-copy { font-size: 11px; color: var(--muted); }
+
+/* RESPONSIVE */
+@media (max-width: 520px) {
+  .dex-grid { padding: 10px; gap: 8px; }
+  nav { padding: 0 12px; }
+  .hero { padding: 36px 16px 32px; }
+  .filterbar { padding: 8px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🌿</div>
+    <div>
+      <div class="nav-logo-text">Cobblemon <span>Central</span></div>
+      <div class="nav-sub">FakeMon Pokédex</div>
+    </div>
+  </div>
+  <div class="nav-spacer"></div>
+  <div class="nav-count" id="navCount">17 FakeMons</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">✦ Cobblemon Central — Comunidade</div>
+  <h1>Pokédex de <span class="hl">FakeMons</span></h1>
+  <p>Todos os FakeMons criados pela comunidade, com stats, movimentos e ataques exclusivos.</p>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filterbar" id="filterbar">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search" placeholder="Buscar FakeMon ou origem…" autocomplete="off">
+  </div>
+  <div class="type-filters" id="typeFilters"></div>
+  <span class="result-info" id="resultInfo"></span>
+</div>
+
+<!-- DEX GRID -->
+<div class="dex-grid" id="grid">
+  <div class="no-res" id="noRes">
+    <div class="emoji">🔍</div>
+    <p>Nenhum FakeMon encontrado.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Cobblemon <span>Central</span></div>
+  <div class="credits-label">Feito com ❤️ por</div>
+  <div class="credits-grid" id="creditsGrid"></div>
+  <div class="footer-copy">Cobblemon Central © 2026 — Não somos afiliados à Mojang Studios.</div>
+</footer>
+
+<script>
+const TYPE_CLR = {
+  Fire:'#e85d20',Water:'#3a9bd5',Grass:'#3d9e3d',Electric:'#c9a000',
+  Ghost:'#7040c0',Dragon:'#5038d0',Dark:'#3a3a5a',Steel:'#7a98a8',
+  Psychic:'#c83060',Fairy:'#c84880',Fighting:'#8b1a1a',Fightning:'#8b1a1a',
+  Ground:'#9a7228',Poison:'#7a26a8',Flying:'#4880b8',Normal:'#7a7860',
+  Bug:'#6a7810',Rock:'#8a7020',Ice:'#4898a8'
+};
+const STAT_CLR = {hp:'#f87171',atk:'#fb923c',def:'#60a5fa',spa:'#c084fc',spd:'#34d399',spe:'#fbbf24'};
+
+const DATA = {"fakemon":[{"nome":"Regihoraga","origem":"Versão alternativa de Regigigas","tipos":["Ghost","Fightning"],"stats":{"hp":130,"atk":160,"def":120,"spa":75,"spd":120,"spe":95,"total":700},"habilidades":["Technician","Adaptability","Iron Fist (Hidden Ability)"],"ataque_exclusivo":["O Pokémon não possui ataque exclusivo."],"lvl_moves":["Lv.1 Fire Punch","Lv.1 Thunder Punch","Lv.1 Ice Punch","Lv.1 Counter","Lv.1 Hammer Arm","Lv.1 Shadow Sneak","Lv.1 Feint","Lv.1 Rolling Kick","Lv.1 Copycat","Lv.1 Jump Kick","Lv.9 Giga Impact","Lv.12 Rest","Lv.18 Shadow Punch","Lv.27 Force Palm","Lv.36 Assurance","Lv.45 Sucker Punch","Lv.54 Drain Punch","Lv.63 Rage Fist","Lv.66 Facade","Lv.72 Earthquake","Lv.81 Laser Focus","Lv.90 Endeavor","Lv.99 Close Combat"],"tm_moves":["Acrobatics","Agility","Assurance","Aura Sphere","Blaze Kick","Bounce","Brick Break","Bulk Up","Calm Mind","Close Combat","Coaching","Drain Punch","Echoed Voice","Endeavor","Endure","Facade","False Swipe","Fire Punch","Fling","Focus Blast","Focus Punch","Foul Play","Giga Impact","Grass Knot","Hex","Hyper Beam","Ice Punch","Iron Head","Knock Off","Laser Focus","Last Resort","Low Kick","Low Sweep","Mega Kick","Mega Punch","Outrage","Payback","Phantom Force","Poison Jab","Poltergeist","Protect","Psych Up","Rest","Revenge","Reversal","Rock Climb","Rock Polish","Rock Slide","Rock Smash","Rock Tomb","Role Play","Shadow Ball","Shadow Claw","Skitter Smack","Sleep Talk","Smack Down","Snatch","Stone Edge","Strength","Substitute","Sucker Punch","Superpower","Swift","Tera Blast","Thief","Throat Chop","Thunder Punch","Will-O-Wisp","Zen Headbutt"],"altura_peso":"3,7 metros / 420 kg"},{"nome":"Venomous Stinger","origem":"Versão Paraxodo Passado de Gliscor","tipos":["Ground","Poison"],"stats":{"hp":83,"atk":123,"def":88,"spa":92,"spd":88,"spe":116,"total":590},"habilidades":["Protosynthesis"],"ataque_exclusivo":["Toxic Impale","Tipo: Veneno","Categoria: Fisíco","Base Power: 130","PP MAX: 16","Faz Contato? Faz Contato","100% de Bad Poison no Alvo","Alta chance de Critíco (12,5%)","Acerta apenas 1 Alvo","Accuracy: 100%"],"lvl_moves":["Lv.1 Toxic Impale","Lv.1 Poison Sting","Lv.1 Poison Fang","Lv.1 Dig","Lv.1 Bulldoze","Lv.1 Fire Fang","Lv.1 Thunder Fang","Lv.1 Poison Tail","Lv.1 Sand-Attack","Lv.7 Aerial Ace","Lv.12 Knock Off","Lv.20 Fury Cutter","Lv.28 Sunny Day","Lv.32 Acrobatics","Lv.37 Bulk Up","Lv.38 Sludge Bomb","Lv.41 Earthquake","Lv.43 Substitute","Lv.46 Sludge Wave","Lv.52 Earth Power","Lv.57 Swords Dance","Lv.62 Protect","Lv.63 Meteor Beam","Lv.65 Moonlight","Lv.67 Toxic","Lv.69 Venoshock","Lv.70 Fissure"],"tm_moves":["Acrobatics","Aerial Ace","Air Slash","Agillity","Breaking Swipe","Bulk Up","Close Combat","Crabhammer","Crunch","Cross Poison","Dark Pulse","Dig","Dual Wingbeat","Earth Power","Earthquake","Facade","False Swipe","Focus Energy","Gunk Shot","Hidden Power","High Horsepower","Knock Off","Lunge","Night Slash","Protect","Rest","Return","Rock Polish","Rock Slide","Scale Shot","Sandstorm","Shadow Claw","Sleep Talk","Sludge Bomb","Sludge Wave","Spikes","Stealh Rock","Steel Wing","Stone Edge","Substitute","Sunny Day","Swords Dance","Take Down","Tailwind","Taunt","Tera Blast","Toxic Spikes","U-Turn","Venoshock","X-Scissor"],"altura_peso":"?"},{"nome":"Proto Evolution","origem":"Versão Paraxodo Passado de Eevee","tipos":["Normal"],"stats":{"hp":97,"atk":97,"def":97,"spa":97,"spd":97,"spe":105,"total":590},"habilidades":["Protosynthesis"],"ataque_exclusivo":["Adaptive Strike","Tipo: Normal","Categoria: Especial","Base Power: 100","PP MAX: 16","Faz Contato? Não Faz Contato","O Ataque Sempre Será Super Efetivo","10% de Queimar/Congelar/Paralisar/Envenenar/Adormecer os Alvos","Acerta todos os Pokémon em Campo (incluindo aliados)","Accuracy: 100%"],"lvl_moves":["Lv.1 Adaptive Strike","Lv.1 Work Up","Lv.1 Poison Fang","Lv.1 Fire Fang","Lv.1 Thunder Fang","Lv.1 Ice Fang","Lv.1 Quick Attack","Lv.7 Aerial Ace","Lv.13 Bite","Lv.7 Trailblaze","Lv.13 Knock Off","Lv.20 Swift","Lv.25 Scary Face","Lv.28 Sunny Day","Lv.29 Facade","Lv.31 Dig","Lv.35 Roar","Lv.38 Substitute","Lv.40 Wish","Lv.46 Recover","Lv.48 Double-Edge","Lv.52 Protect","Lv.55 Aqua Tail","Lv.56 Liquidation","Lv.57 Hydro Pump","Lv.58 Discharge","Lv.59 Wild Charge","Lv.60 Thunderbolt","Lv.61 Flare Blitz","Lv.62 Flamethower","Lv.63 Fire Blast","Lv.64 Agillity","Lv.65 Zen Headbutt","Lv.68 Psychic Fangs","Lv.69 Sucker Punch","Lv.70 Crunch","Lv.71 Dark Pulse","Lv.72 Grass Knot","Lv.73 Seed Bomb","Lv.74 Energy Ball","Lv.75 Triple Axel","Lv.76 Freezy-Dry","Lv.77 Ice Beam","Lv.78 Moonlight","Lv.79 Play Rough","Lv.80 Moonblast","Lv.90 Extreme Speed","Lv.100 Last Resort"],"tm_moves":["Acrobatics","Alluring Voice","Boomburst","Bulk Up","Calm Mind","Double-Edge","Dragon Claw","Dragon Pulse","Dragon Tail","Earth Power","Fake Out","Focus Energy","Follow Me","Frustration","Helping Hand","Hidden Power","High Horsepower","Hyper Beam","Iron Head","Iron Tail","Knock Off","Nasty Plot","Nature Power","Power Gem","Protect","Rapid Spin","Recover","Rest","Return","Rock Slide","Scorching Sands","Shadow Ball","Sleep Talk","Stone Edge","Stored Power","Substitute","Sunny Day","Steel Wing","Swords Dance","Tera Blast","Terrain Pulse","Thunder Wave","Toxic","U-Turn","Weather Ball","Wide Guard","Will-O-Wisp","Work Up"],"altura_peso":"?"},{"nome":"Iron Phantom","origem":"Versão Paraxodo Futuro de Dragapult","tipos":["Ghost","Electric"],"stats":{"hp":91,"atk":32,"def":46,"spa":141,"spd":130,"spe":150,"total":590},"habilidades":["Quark Drive"],"ataque_exclusivo":["Volt Burst","Tipo: Elétrico","Categoria: Especial","Base Power: 25","PP MAX: 16","Faz Contato? Não Faz Contato","Multi-Hit: 5","10% de Aumentar a Velocidade do Usuário em 1 estágio a cada Hit","Acerta apenas 1 Alvo","Accuracy: 100%"],"lvl_moves":["Lv.1 Volt Burst","Lv.1 Thunder Wave","Lv.1 Thunder Shock","Lv.1 Astonish","Lv.1 Shadow Sneak","Lv.6 Confuse Ray","Lv.12 Electro Ball","Lv.15 Hex","Lv.21 Dragon Darts","Lv.28 Electric Terrain","Lv.32 Spark","Lv.35 Volt Switch","Lv.38 Shadow Ball","Lv.43 Omnious Wind","Lv.47 Charge Beam","Lv.51 Reflect","Lv.52 Light Screen","Lv.57 Dark Pulse","Lv.64 Thunderbolt","Lv.67 Destiny Bond","Lv.69 Thunder","Lv.72 Phantom Force","Lv.75 Zap Cannon","Lv.90 Electro Shot"],"tm_moves":["Agillity","Charge","Charge Beam","Dark Pulse","Destiny Bond","Dragon Breath","Dragon Pulse","Eerie Impulse","Electric Terrain","Flamethrower","Focus Blast","Hidden Power","Ice Beam","Iron Tail","Light Screen","Night Shade","Overdrive","Overheat","Phantom Force","Protect","Psychic","Reflect","Rising Voltage","Shadow Ball","Substitute","Tera Blast","Thunder","Thunder Wave","Thunderbolt","U-Turn","Volt Switch","Wild Charge","Work Up","Zap Cannon"],"altura_peso":"?"},{"nome":"Iron Wingswarm","origem":"Versão Paraxodo Futuro de Flygon","tipos":["Dragon","Bug"],"stats":{"hp":100,"atk":92,"def":70,"spa":122,"spd":80,"spe":126,"total":590},"habilidades":["Quark Drive"],"ataque_exclusivo":["Ion Cicada","Tipo: Inseto","Categoria: Especial","Base Power: 110","PP MAX: 16","Faz Contato? Não Faz Contato","10% de Diminuir Todos os Atributos dos pokémon adversários em 1 estágio","100% de Paralisar os Alvos","Acerta Todos os Adversários","Accuracy: 100%"],"lvl_moves":["Lv.1 Ion Cicada","Lv.1 Infestation","Lv.1 Dragon Breath","Lv.1 Dragon Rage","Lv.1 Thunder Wave","Lv.6 Mud-Slap","Lv.10 Sand Tomb","Lv.16 Leech Life","Lv.21 Dragon Tail","Lv.28 Electric Terrain","Lv.29 Screech","Lv.33 Struggle Bug","Lv.40 Heal Order","Lv.41 Defend Order","Lv.42 Attack Order","Lv.46 Dragon Pulse","Lv.47 Dragon Claw","Lv.53 Thunderbolt","Lv.64 Dragon Dance","Lv.69 Earth Power","Lv.70 Quiver Dance","Lv.75 Overdrive","Lv.78 Bug Buzz","Lv.90 Draco Meteor"],"tm_moves":["Air Slash","Agillity","Alluring Voice","Ancient Power","Boomburst","Bug Bite","Bug Buzz","Crunch","Dark Pulse","Dragon Breath","Dragon Claw","Dragon Pulse","Dual Wingbeat","Eerie Impulse","Electric Terrain","Energy Ball","Fire Blast","Fire Punch","Fire Spin","Flamethrower","Focus Blast","Giga Drain","Helping Hand","Hidden Power","Ice Beam","Ice Punch","Iron Tail","Light Screen","Lunge","Megahorn","Outrage","Overdrive","Overheat","Protect","Psychic","Psychic Noise","Reflect","Rising Voltage","Rock Slide","Roost","Sandstorm","Scale Shot","Scorching Sands","Signal Beam","Stone Edge","Struggle Bug","Substitute","Surf","Tailwind","Tera Blast","Thunder","Thunder Punch","Thunder Wave","Thunderbolt","Toxic","U-Turn","Vaccum Wave","Volt Switch","Wild Charge","Work Up","Zap Cannon"],"altura_peso":"?"},{"nome":"Fire Armor","origem":"Versão Paraxodo Passado de Armarouge","tipos":["Fire","Fairy"],"stats":{"hp":90,"atk":85,"def":130,"spa":110,"spd":130,"spe":45,"total":590},"habilidades":["Protosynthesis"],"ataque_exclusivo":["Blazing Bastion","Tipo: Fairy","Categoria: Especial","Base Power: 90","PP MAX: 16","Faz Contato? Não Faz Contato","30% de Queimar o Alvo","Aumenta Defesa e Defesa Especial do Usuário em 1 Estágio","Acerta apenas 1 Alvo","Accuracy: 100%"],"lvl_moves":["Lv.1 Fire Punch","Lv.1 Play Rough","Lv.1 Leer","Lv.1 Incinerate","Lv.1 Blazing Bastion","Lv.7 Charm","Lv.14 Flame Charge","Lv.21 Dazzling Gleam","Lv.28 Fire Spin","Lv.35 Moonblast","Lv.42 Flare Blitz","Lv.49 Calm Mind","Lv.56 Body Press","Lv.63 Will-O-Wisp","Lv.70 Sacred Fire","Lv.77 Misty Terrain","Lv.84 Giga Impact","Lv.91 Hyper Beam"],"tm_moves":["Body Press","Body Slam","Calm Mind","Charm","Dazzling Gleam","Double-Edge","Earthquake","Endure","Facade","Fire Blast","Fire Punch","Fire Spin","Flame Charge","Flare Blitz","Giga Impact","Heat Crash","Heat Wave","Helping Hand","Hyper Beam","Iron Defense","Misty Terrain","Moonblast","Overheat","Play Rough","Protect","Rest","Rock Slide","Sleep Talk","Stored Power","Substitute","Sunny Day","Take Down","Temper Flare","Tera Blast","Thunder Punch","Will-O-Wisp","Wish"],"altura_peso":"1,8 metros / 98kg"},{"nome":"Iron Hell","origem":"Versão Paraxodo Futuro de Charizard","tipos":["Fire","Dragon"],"stats":{"hp":80,"atk":90,"def":70,"spa":110,"spd":125,"spe":115,"total":590},"habilidades":["Quark Drive"],"ataque_exclusivo":["Hell Furnace","Tipo: Dragon","Categoria: Especial","Base Power: 120","PP MAX: 16","Faz Contato? Não Faz Contato","100% de Queimar o Alvo","Ativa Luz Solar Intensa","Acerta apenas 1 Alvo","Accuracy: 90%"],"lvl_moves":["Lv.1 Ember","Lv.1 Dragon Breath","Lv.1 Leer","Lv.1 Hell Furnace","Lv.7 Fire Fang","Lv.14 Dragon Tail","Lv.21 Flamethrower","Lv.28 Dragon Pulse","Lv.35 Air Slash","Lv.42 Heat Wave","Lv.49 Draco Meteor","Lv.56 Fire Blast","Lv.63 Nasty Plot","Lv.70 Overheat","Lv.77 Outrage","Lv.84 Hyper Beam","Lv.91 Giga Impact"],"tm_moves":["Agility","Air Slash","Body Slam","Draco Meteor","Dragon Dance","Dragon Pulse","Dragon Tail","Earthquake","Endure","Facade","Fire Blast","Fire Fang","Fire Spin","Flamethrower","Flare Blitz","Fly","Focus Blast","Giga Impact","Heat Wave","Hurricane","Hyper Beam","Nasty Plot","Outrage","Overheat","Protect","Rest","Roost","Scale Shot","Scary Face","Sleeptalk","Solar Beam","Substitute","Sunny day","Tailwind","Takedown","Terablast","Thunderpunch"],"altura_peso":"2,2 metros / 240 kg"},{"nome":"Iron Frog","origem":"Versão Paraxodo Futuro de Greninja","tipos":["Dark","Poison"],"stats":{"hp":77,"atk":99,"def":67,"spa":137,"spd":69,"spe":141,"total":590},"habilidades":["Quark Drive"],"ataque_exclusivo":["Chrome Shuriken","Tipo: Dark","Categoria: Especial","Base Power: 15","Multi-hit: 3","PP MAX: 24","Faz Contato? Não Faz Contato","Crítico Sempre Garantido","Prioridade: +1","Acerta apenas 1 Alvo","Accuracy: 100%"],"lvl_moves":["Lv.1 Bite","L.1 Poison Sting","Lv.1 Smokescreen","Lv.1 Quick Attack","Lv.1 Chrome Shuriken","Lv.7 Knock Off","Lv.14 Poison Fang","Lv.21 Night Slash","Lv.28 Toxic Spikes","Lv.35 Dark Pulse","Lv.42 Sludge Bomb","Lv.49 Nasty Plot","Lv.56 Gunk Shot","Lv.63 Sludge Wave","Lv.70 Poison Jab","Lv.77 Dark Pulse","Lv.91 Hyper Beam"],"tm_moves":["Acrobatics","Aerial Ace","Agility","Body Slam","Dark Pulse","Double-Edge","Endure","Facade","Giga Impact","Gunk Shot","Hyper Beam","Ice Beam","Ice Punch","Knock Off","Nasty Plot","Night Slash","Poison Jab","Protect","Rest","Rock Slide","Shadow Ball","Sleep Talk","Sludge Bomb","Sludge Wave","Substitute","Swords Dance","Take Down","Taunt","Tera Blast","Thunder Punch","Toxic Spikes","U-turn","X-Scissor"],"altura_peso":"1,6 metros / 72 kg"},{"nome":"Iron Draco","origem":"Versão Paraxodo Futuro de Rayquaza","tipos":["Dragon","Electric"],"stats":{"hp":110,"atk":120,"def":65,"spa":150,"spd":65,"spe":160,"total":670},"habilidades":["Quark Drive"],"ataque_exclusivo":["Doomsday Spear","Tipo: Dragon","Categoria: Fisíco","Base Power: 150","PP MAX: 8","Faz Contato? Faz Contato","30% de Chance de Paralisar o Alvo","Quebra Protect/Detect","Acerta apenas 1 Alvo","Accurancy: 85%","Photon Lance","Tipo: Dragon","Categoria: Especial","Base Power: 110","PP MAX: 8","Faz Contato? Não Faz Contato","50% de Chance de Paralisar o Alvo","Aumenta o Ataque Especial do usuário em 1 estágio se derrotar o alvo","Acerta apenas 1 Alvo","Accuracy: 95%"],"lvl_moves":["Lv.1 Dragon Breath","Lv.1 Spark","Lv.1 Scary Face","Lv.1 Twister","Lv.1 Photon Lance","Lv.7 Dragon Tail","Lv.14 Thunder Wave","Lv.21 Crunch","Lv.28 Air Slash","Lv.35 Dragon Claw","Lv.42 Thunderbolt","Lv.49 Extreme Speed","Lv.56 Dragon Pulse","Lv.63 Draco Meteor","Lv.70 Outrage","Lv.77 Thunder","Lv.84 Giga Impact","Lv.91 Doomsday Spear","Lv.100 Electric Terrain"],"tm_moves":["Aerial Ace","Agility","Air Slash","Ancient Power","Aqua Tail","Avalanche","Bind","Blizzard","Body Slam","Breaking Swipe","Brick Break","Brutal Swing","Bulk Up","Bulldoze","Cosmic Power","Crunch","Discharge","Dive","Double-Edge","Draco Meteor","Dragon Cheer","Dragon Claw","Dragon Dance","Dragon Pulse","Dragon Tail","Earth Power","Earthquake","Echoed Voice","Electrodrift","Electric Terrain","Endure","Energy Ball","Extreme Speed","Facade","Fire Blast","Flamethrower","Fling","Fly","Focus Blast","Fury Cutter","Giga Impact","Gyro Ball","Headbutt","Helping Hand","Hone Claws","Hurricane","Hydro Pump","Hyper Beam","Hyper Voice","Ice Beam","Icy Wind","Incinerate","Iron Head","Iron Tail","Meteor Beam","Outrage","Overheat","Protect","Rain Dance","Rest","Roar","Rock Slide","Rock Smash","Rock Tomb","Sandstorm","Scale Shot","Scary Face","Shadow Claw","Shock Wave","Sky Drop","Sleep Talk","Solar Beam","Stealth Rock","Stone Edge","Strength","Substitute","Sunny Day","Surf","Swift","Swords Dance","Tailwind","Take Down","Tera Blast","Thunder","Thunderbolt","Thunder Wave","Twister","U-turn","Volt Switch","Waterfall","Whirlpool","Wild Charge"],"altura_peso":"7,0 metros / 450 kg"},{"nome":"Fire Blades","origem":"Versão Paraxodo Passado de Ceruledge","tipos":["Fire","Flying"],"stats":{"hp":105,"atk":140,"def":100,"spa":50,"spd":95,"spe":100,"total":590},"habilidades":["Protosynthesis"],"ataque_exclusivo":["Blazing Wingslash","Tipo: Fire","Categoria: Fisíco","Base Power: 105","PP MAX: 16","Faz Contato? Faz Contato","30% de Queimar o Alvo","Alta chance de Critíco (12,5%)","Acerta todos adversários","Pode ser Buffado por Sharpness","Accuracy: 100%"],"lvl_moves":["Lv.1 - Fire Spin","Lv.1 -  Leer","Lv.1 - Night Slash","Lv.1 - Swords dance","Lv.1 - Blazing Wingslash","Lv.7 - Flame Charge","Lv.21 - Aerial Ace","Lv.28 - Flare Blitz","Lv.35 - Air Slash","Lv.42 - Brave Bird","Lv.49 - Close Combat","Lv.56 - Blaze Kick","Lv.63 Hurricane","Lv.70 Swords Dance","Lv.77 Flare Blitz","Lv.84 Giga Impact"],"tm_moves":["Acrobatics","Aerial Ace","Air Slash","Body Slam","Brave Bird","Bulk Up","Close Combat","Double-Edge","Dual Wingbeat","Facade","Fire Blast","Fire Punch","Flamethrower","Flare Blitz","Fly","Giga Impact","Heat Wave","Hurricane","Hyper Beam","Night Slash","Protect","Rest","Roost","Shadow Claw","Sleep Talk","Substitute","Swords Dance","Tailwind","Take Down","Tera Blast","U-turn","Will-O-Wisp"],"altura_peso":"1,6 metros / 62 kg"},{"nome":"Dragon Fist","origem":"Versão Paraxodo Passado de Dragonite","tipos":["Dragon","Fairy"],"stats":{"hp":100,"atk":55,"def":60,"spa":150,"spd":85,"spe":140,"total":590},"habilidades":["Protosynthesis"],"ataque_exclusivo":["Fae Crusher","Tipo: Fairy","Categoria: Especial","Base Power: 25","Multi-hit: 4","PP MAX: 24","Faz Contato? Não faz contato","25% de Diminuir Defesa Especial do Alvo","Acerta apenas 1 Alvo","Accuracy: 100%"],"lvl_moves":["Lv.1 Fairy Wind","Lv.1 Dragon Breath","Lv.1 Focus Punch","Lv.1 Draco Meteor","Lv.1 Fae Crusher","Lv.7 Dragon Pulse","Lv.21 Moonblast","Lv.28 Dazzling Gleam","Lv.35 Drain Punch","Lv.42 Aura Sphere","Lv.49 Play Rough","Lv.56 Outrage","Lv.63 Close Combat","Lv.70 Calm Mind","Lv.77 Hyper Beam","Lv.84 Giga Impact"],"tm_moves":["Agility","Air Slash","Aura Sphere","Body Slam","Brick Break","Bulk Up","Calm Mind","Close Combat","Dazzling Gleam","Draco Meteor","Dragon Pulse","Drain Punch","Earthquake","Facade","Fire Blast","Flamethrower","Fly","Focus Blast","Giga Impact","Hurricane","Hyper Beam","Ice Beam","Ice Punch","Moonblast","Outrage","Play Rough","Protect","Psychic","Rest","Roost","Shadow Ball","Sleep Talk","Substitute","Tera Blast","Thunder","Thunderbolt","Thunder Punch"],"altura_peso":"2,2 metros / 210 kg"},{"nome":"Iron Mask","origem":"Versão Paraxodo Futuro de Lucario","tipos":["Fightning","Psychic"],"stats":{"hp":75,"atk":125,"def":70,"spa":125,"spd":70,"spe":125,"total":590},"habilidades":["Quark Drive"],"ataque_exclusivo":["Psi Strike","Tipo: Psychic","Categoria: Fisíco","Base Power: 120","PP MAX: 16","Faz Contato? Faz Contato","Causa dano baseado na Defesa Especial, não na Defesa.","Acerta todos adversários","Accuracy: 90%"],"lvl_moves":["Lv.1 Force Palm","Lv.1 Quick Attack","Lv.1 Detect","Lv.1 Zen Headbutt","Lv.1 Psi Strike","Lv.7 Mach Punch","Lv.21. Aura Sphere","Lv.28 Psychic","Lv.35 Close Combat","Lv.42 Calm Mind","Lv.49 Psyshock","Lv.56 Extreme Speed","Lv.63 Swords Dance","Lv.70 Focus Blast","Lv.77 Future Sight","Lv.84 Giga Impact"],"tm_moves":["Agility","Aura Sphere","Body Press","Body Slam","Brick Break","Bulk Up","Calm Mind","Close Combat","Double-Edge","Drain Punch","Earthquake","Expanding Force","Extreme Speed","Facade","Flash Cannon","Focus Blast","Future Sight","Giga Impact","Hyper Beam","Ice Punch","Iron Defense","Iron Head","Mach Punch","Protect","Psychic","Psyshock","Rest","Reversal","Rock Slide","Shadow Ball","Sleep Talk","Smart Strike","Steel Beam","Substitute","Swords Dance","Tera Blast","Thunder Punch","Zen Headbutt"],"altura_peso":"1,2 metros / 54 kg"},{"nome":"Iron Claws","origem":"Versão Paraxodo Futuro de Garchomp","tipos":["Dragon","Steel"],"stats":{"hp":110,"atk":150,"def":100,"spa":110,"spd":70,"spe":50,"total":590},"habilidades":["Quark Drive"],"ataque_exclusivo":["Rending Steel","Tipo: Steel","Categoria: Fisíco","Base Power: 150","PP MAX: 8","Faz Contato? Faz Contato","Diminui a Velocidade do Usuário em 1 estágio","Acerta apenas 1 Alvo","Accuracy: 100%"],"lvl_moves":["Lv.1 Metal Claw","Lv.1 Sand Attack","Lv.1 Dragon Claw","Lv.1 Bite","Lv.1 Rending Steel","Lv.7 Iron Head","Lv.21 Crunch","Lv.28 Earthquake","Lv.35 Flash Cannon","Lv.42 Outrage","Lv.49 Heavy Slam","Lv.56 Dragon Dance","Lv.63 Draco Meteor","Lv.70 Stealth Rock","Lv.77 Steel Beam","Lv.84 Giga Impact"],"tm_moves":["Body Press","Body Slam","Brick Break","Bulldoze","Close Combat","Crunch","Draco Meteor","Double-Edge","Dragon Claw","Dragon Dance","Facade","Fire Fang","Fire Blast","Flamethrower","Flash Cannon","Giga Impact","Heavy Slam","High Horsepower","Hyper Beam","Ice Beam","Ice Fang","Iron Defense","Protect","Rest","Rock Slide","Sandstorm","Scale Shot","Sleep Talk","Smart Strike","Stealth Rock","Steel Beam","Stone Edge","Substitute","Swords Dance","Take Down","Tera Blast","Thunder Fang","Dragon Pulse"],"altura_peso":"1,9 metros / 180kg"},{"nome":"Diablaze","origem":"Ninguém sabe","tipos":["Fire","Dark"],"stats":{"hp":85,"atk":85,"def":85,"spa":85,"spd":85,"spe":85,"total":510},"habilidades":["Slow Start"],"ataque_exclusivo":["O Pokémon não possui ataque exclusivo."],"lvl_moves":["Lv.1 Nasty Plot","Lv.1 Ember","Lv.8 Snarl","Lv.15 Incinerate","Lv.22 Will-O-Wisp","Lv.29 Dark Pulse","Lv.36 Flamethrower","Lv.43 Calm Mind","Lv.50 Fiery Wrath","Lv.57 Inferno","Lv.64 Shadow Ball","Lv.71 Fire Blast","Lv.78 Overheat","Lv.85 Eruption","Lv.92 Hyper Beam"],"tm_moves":["Não aprende nenhum movimento por TM."],"altura_peso":"2,2 metros / 250,5 kg"},{"nome":"Leanizard","origem":"Ninguém sabe","tipos":["Fire"],"stats":{"hp":10,"atk":10,"def":10,"spa":10,"spd":10,"spe":10,"total":60},"habilidades":["Slow Start"],"ataque_exclusivo":["O Pokémon não possui ataque exclusivo."],"lvl_moves":["Lv.1 Scratch","Lv.7 Ember","Lv.10 Leer","Lv.15 Flamethrower","Lv.20 Dragon Claw","Lv.28 Fire Spin","Lv.36 Heat Wave","Lv.45 Flare Blitz","Lv.56 Inferno"],"tm_moves":["Não aprende nenhum movimento por TM."],"altura_peso":"1,7 metros / 90,5 kg"},{"nome":"Pochita","origem":"Ninguém sabe","tipos":["Fightning","Steel"],"stats":{"hp":10,"atk":10,"def":10,"spa":10,"spd":10,"spe":10,"total":60},"habilidades":["Moxie","Intimidate"],"ataque_exclusivo":["O Pokémon não possui ataque exclusivo."],"lvl_moves":["Lv.1 Tackle","Lv.1 Iron Defense","Lv.1 Destiny Bond","Lv.4 Headbutt","Lv.4 Mean Look","Lv.6 Double Kick","Lv.9 Bite","Lv.12 Metal Claw","Lv.16 Crunch","Lv.20 Iron Head","Lv.20 Smart Strike","Lv.25 Reversal","Lv.25 Revenge","Lv.30 Low Kick","Lv.35 Metal Sound","Lv.40 Jump Kick","Lv.50 Double-Edge","Lv.60 Secret Sword","Lv.60 Behemoth Blade"],"tm_moves":["Não aprende nenhum movimento por TM."],"altura_peso":"2,2 metros / 250,5 kg"},{"nome":"Tung Tung","origem":"Ninguém sabe","tipos":["Grass","Dark"],"stats":{"hp":10,"atk":10,"def":10,"spa":10,"spd":10,"spe":10,"total":60},"habilidades":["Moxie","Punk Rock","Sahur Echoes (Hidden Ability)"],"ataque_exclusivo":["O Pokémon não possui ataque exclusivo."],"lvl_moves":["Lv.1 - Leer","Lv.1 -  Tackle","Lv.1 - Vine Whip","Lv.5 Growl","Lv.10 Razor Leaf","Lv.15 - Snarl","Lv.20 - Mega Drain","Lv.25 - Torment","Lv.30 - Body Slam","Lv.35 - Dark Pulse","Lv.40 - Heavy Slam","Lv.45 - Energy Ball","Lv.50 - Hyper Voice","Lv.55 - Nasty Plot","Lv.60 - Solar Beam","Lv.70 - Boomburst","Lv.80 - Foul Play","Lv.90 - Leaf Storm","Lv.100 - Roar of Time"],"tm_moves":["Não aprende nenhum movimento por TM."],"altura_peso":"2,2 metros / 250,5 kg"}],"creditos":["Kniyzyn","notleww","kaiiii7","gustaXfxz","RafousXD","Cyclosz","_bnzxx09","Greenzito","N1gthz","MiyamuraXZM"]};
+
+// ── Build type filter buttons ──────────────────────────────
+const allTypes = [...new Set(DATA.fakemon.flatMap(f => f.tipos))].sort();
+const tf = document.getElementById('typeFilters');
+
+function mkBtn(label, val) {
+  const b = document.createElement('button');
+  b.className = 'tbtn' + (val === '' ? ' active' : '');
+  b.textContent = label;
+  b.dataset.val = val;
+  if (val) b.style.cssText = `--bc:${TYPE_CLR[val]||'#555'}`;
+  return b;
+}
+tf.appendChild(mkBtn('Todos', ''));
+allTypes.forEach(t => {
+  const b = mkBtn(t, t);
+  if (TYPE_CLR[t]) {
+    b.addEventListener('mouseenter', () => { if (!b.classList.contains('active')) b.style.color = TYPE_CLR[t]; });
+    b.addEventListener('mouseleave', () => { if (!b.classList.contains('active')) b.style.color = ''; });
+  }
+  tf.appendChild(b);
+});
+
+// ── Parse exclusive moves ──────────────────────────────────
+function parseExcl(lines) {
+  if (!lines.length || lines[0].startsWith('O Pokémon')) return [];
+  const META = /^(Tipo:|Categoria:|Base Power:|PP MAX:|Multi|Faz Contato|Acerta|Accuracy|Accurancy|Prioridade|Aumenta|Causa|Pode ser|Crítico|Quebra|Ativa|Alta|O Ataque|%)/i;
+  const moves = []; let cur = null;
+  lines.forEach(l => {
+    if (!META.test(l)) { if (cur) moves.push(cur); cur = { name: l, details: [] }; }
+    else if (cur) cur.details.push(l);
+  });
+  if (cur) moves.push(cur);
+  return moves;
+}
+
+// ── Build a card HTML ──────────────────────────────────────
+function buildCard(fm, idx) {
+  const c1 = TYPE_CLR[fm.tipos[0]] || '#555';
+  const c2 = fm.tipos[1] ? (TYPE_CLR[fm.tipos[1]] || c1) : c1;
+
+  const badges = fm.tipos.map(t =>
+    `<span class="tbadge" style="background:${TYPE_CLR[t]||'#555'}">${t}</span>`).join('');
+
+  const stats = ['hp','atk','def','spa','spd','spe'].map(s => {
+    const v = fm.stats[s] || 0;
+    const pct = Math.round(v/255*100);
+    return `<div class="stat-row">
+      <span class="slabel">${s}</span>
+      <div class="strack"><div class="sbar" style="width:${pct}%;background:${STAT_CLR[s]}"></div></div>
+      <span class="sval">${v}</span>
+    </div>`;
+  }).join('');
+
+  const abilities = fm.habilidades.map(h =>
+    `<span class="apill${h.toLowerCase().includes('hidden') ? ' hidden-ab' : ''}">${h}</span>`).join('');
+
+  const excMoves = parseExcl(fm.ataque_exclusivo);
+  let exclHTML;
+  if (excMoves.length) {
+    exclHTML = excMoves.map(m => {
+      const tags = m.details.map(d => `<span class="etag">${d}</span>`).join('');
+      return `<div class="excl-card"><div class="excl-name">${m.name}</div><div class="excl-tags">${tags}</div></div>`;
+    }).join('');
+  } else {
+    exclHTML = `<p class="no-excl">Nenhum ataque exclusivo.</p>`;
+  }
+
+  const lvlMoves = fm.lvl_moves.map(mv => {
+    const m = mv.match(/^(Lv\.?\s*[\d.]+\s*[-–]?\s*)/i);
+    if (m) return `<div class="move-item"><span class="lv">${m[0].trim()}</span>${mv.slice(m[0].length).trim()}</div>`;
+    return `<div class="move-item">${mv}</div>`;
+  }).join('');
+
+  const tmMoves = fm.tm_moves.map(mv => `<div class="move-item tm-move">${mv}</div>`).join('');
+
+  return `<div class="card" data-idx="${idx}"
+      data-types="${fm.tipos.join(',').toLowerCase()}"
+      data-name="${fm.nome.toLowerCase()}"
+      data-origin="${fm.origem.toLowerCase()}"
+      style="--c1:${c1};--c2:${c2}">
+    <div class="card-stripe"></div>
+    <div class="card-inner">
+      <div class="card-top">
+        <div class="card-info">
+          <div class="card-name">${fm.nome}</div>
+          <div class="card-origin">${fm.origem}</div>
+          <div class="types">${badges}</div>
+        </div>
+        <div class="total-badge">
+          <div class="tot-label">Total</div>
+          <div class="tot-val">${fm.stats.total||'?'}</div>
+        </div>
+      </div>
+      <div class="stats">${stats}</div>
+    </div>
+    <div class="card-foot">
+      <span class="hw-text">📏 ${fm.altura_peso}</span>
+      <button class="see-btn" onclick="toggle(${idx})">Ver detalhes ▾</button>
+    </div>
+    <div class="expand-panel" id="exp-${idx}">
+      <div class="section">
+        <div class="sec-title">Habilidades</div>
+        <div class="pill-wrap">${abilities}</div>
+      </div>
+      <div class="section">
+        <div class="sec-title">Ataque Exclusivo</div>
+        ${exclHTML}
+      </div>
+      <div class="section">
+        <div class="sec-title">Movimentos por Level (${fm.lvl_moves.length})</div>
+        <div class="move-list">${lvlMoves}</div>
+      </div>
+      <div class="section">
+        <div class="sec-title">Movimentos por TM (${fm.tm_moves.length})</div>
+        <div class="move-list">${tmMoves}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggle(idx) {
+  const panel = document.getElementById('exp-' + idx);
+  const btn = panel.closest('.card').querySelector('.see-btn');
+  panel.classList.toggle('open');
+  btn.textContent = panel.classList.contains('open') ? 'Fechar ▴' : 'Ver detalhes ▾';
+}
+
+// ── Render cards ───────────────────────────────────────────
+const grid = document.getElementById('grid');
+DATA.fakemon.forEach((fm, i) => {
+  const el = document.createElement('div');
+  el.innerHTML = buildCard(fm, i);
+  grid.appendChild(el.firstElementChild);
+});
+
+// ── Credits ────────────────────────────────────────────────
+const cg = document.getElementById('creditsGrid');
+DATA.creditos.forEach(c => {
+  const s = document.createElement('span');
+  s.className = 'ctag'; s.textContent = c;
+  cg.appendChild(s);
+});
+
+// ── Filter logic ───────────────────────────────────────────
+let activeType = '';
+function applyFilters() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  let visible = 0;
+  grid.querySelectorAll('.card').forEach(card => {
+    const typeMatch = !activeType || card.dataset.types.split(',').includes(activeType.toLowerCase());
+    const textMatch = !q || card.dataset.name.includes(q) || card.dataset.origin.includes(q);
+    if (typeMatch && textMatch) { card.classList.remove('hidden'); visible++; }
+    else card.classList.add('hidden');
+  });
+  document.getElementById('noRes').classList.toggle('show', visible === 0);
+  document.getElementById('resultInfo').textContent = `${visible} de ${DATA.fakemon.length} FakeMon`;
+  document.getElementById('navCount').textContent = `${visible} FakeMon`;
+}
+
+document.getElementById('search').addEventListener('input', applyFilters);
+tf.addEventListener('click', e => {
+  const b = e.target.closest('.tbtn');
+  if (!b) return;
+  tf.querySelectorAll('.tbtn').forEach(x => { x.classList.remove('active'); x.style.background = ''; x.style.color = ''; x.style.borderColor = ''; });
+  b.classList.add('active');
+  if (b.dataset.val && TYPE_CLR[b.dataset.val]) {
+    b.style.background = TYPE_CLR[b.dataset.val] + '33';
+    b.style.color = TYPE_CLR[b.dataset.val];
+    b.style.borderColor = TYPE_CLR[b.dataset.val] + '80';
+  }
+  activeType = b.dataset.val;
+  applyFilters();
+});
+
+applyFilters();
+</script>
+</body>
+</html>
